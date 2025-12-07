@@ -1,7 +1,7 @@
 export const languages = [
-  "Advanced: Javascript, Typescript",
-  "Intermediated: VBA, Python, R, SQL, Tableau, Docker, English (TOEIC 745)",
-  "Soft skills: Problem-solving, Discipline, Time management, Adaptability",
+  "Advanced: Javascript, Typescript, SQL",
+  "Intermediated: VBA, Python, R, Looker studio, Tableau, Docker, English (TOEIC 745)",
+  "Soft skills: Problem-solving, Negotiate, Adaptability, Result-driven",
 ];
 export const quickLinks = [
   {
@@ -10,31 +10,23 @@ export const quickLinks = [
   },
   {
     text: "LinkedIn",
-    href: "https://www.linkedin.com/in/suphakorn-homnan-26053b210",
+    href: "https://www.linkedin.com/in/suphakorn-homnan/",
   },
   { text: "Email", href: "mailto:supakornhomnan@gmail.com" },
-  {
-    text: "CV",
-    href: "https://drive.google.com/file/d/1Q0yBNwKpTpVkF5nog2cZ5RxmcmAGusk4/view?usp=sharing",
-  },
 ];
 
 export const description = `
-  Experienced Software Engineer and Business Analytics graduate with expertise in data analysis, 
-  predictive modeling, and dashboard creation. Proficient in R, Python, SQL, Tableau, and VBA, 
-  with hands-on experience in optimizing systems. Passionate about analyzing customer needs and 
-  marketing trends and developing data-driven strategies. Eager to contribute analytical approaches and 
-  strategic planning by converting complex data into actionable insights, addressing the business goals.
-
-Currently seeking employment in Bangkok. I am interested in analyst and data scientist roles to leverage 
-analytical skills and experience in delivering actionable insights and identifying potential opportunities
- to drive business growth.
+  Data Consultant with a strong foundation in Business Analytics from Bath University. 
+  I specialize in using SQL and Python to build ETL effectively with various data sources (BigQuery), 
+  driving data quality and providing actionable data. With proven experience in the Educational Tech projects, 
+  I currently working on the InsurerTech as a Data Analyst, responsible for ensuring data quality and 
+  managing data pipelines before implementing dashboards to uncover hidden insights. 
 `;
 
 export const headerDetail = {
   profile: "/me.jpg",
   profileAlt: "Nice",
-  subtitle: "Data Enthusiast",
+  subtitle: "Data Consultant",
   title: "Suphakorn Homnan",
 };
 
@@ -67,6 +59,25 @@ export const infoList = [
 
 export const experiencesInfo = [
   {
+    img: '/rabbit.avif',
+    position: "Data Analyst",
+    company: "Rabbit Care · Full-time",
+    startDate: "2025-08",
+    endDate: "",
+    location: "Bangkok, Thailand · On-site",
+    description: `
+    • Solve daily ad-hoc requests from Business Development and Management teams by preparing and analyzing motor insurance data to support their requirements
+    • Calculated and validated monthly motor sales agent’s commissions, and negotiated results with sales supervisors and managers
+    • Designed and implemented robust data pipelines and semi-automated sheets reducing daily manual tasks by 50–60%
+    • Restore dbt cloud pipeline to achieve a job success rate of 90–95%, and save cost 50% monthly
+    • Built and maintained interactive dashboards for management teams across Sales, Marketing, and Business Intelligence departments
+    `,
+    link: "https://rabbitcare.com/",
+    skills: `
+    BigQuery, Google sheets, Looker Studio, dbt, python (Flask), Google Cloud Platform (GCP)
+    `
+  },
+  {
     img: "/Larngear.png",
     position: "Software Engineer",
     company: "Larngear Technology co.,ltd · Full-time",
@@ -74,15 +85,14 @@ export const experiencesInfo = [
     endDate: "2023-01",
     location: "Nonthaburi, Thailand · Remote",
     description: `Larngear Technology has demonstrated unwavering commitment to the research and development of cutting-edge Augmented Reality (AR) solutions, thereby cementing its position as one of the foremost providers of AR solutions worldwide.
-      • Built an internal Learning Management System (LMS) for food industry corporations
+      • Developed an internal Learning Management System (LMS) for food industry corporations on docker containerization environment
       • Wrote SQL queries to manage and organize data in the back-office system
       • Planned tasks for an agile workflow in two-week sprints with the project manager
-      • Applied Docker images to ensure a consistent development environment
 `,
     skills: `
-    Next.js, Docker, NestJS, Project Management, Jira, SQL, Query Writing
+    Next.js, NestJS, Docker, Project Management, Jira, SQL
             `,
-    link: "http://www.larngeartech.com/",
+    link: "https://demo-lms.larngeartech.com/",
   },
   {
     img: "/wisdomlogo.png",
@@ -92,10 +102,8 @@ export const experiencesInfo = [
     endDate: "2022-07",
     location: "Chiang Mai, Thailand · Hybrid",
     description: `This company specializes in developing applications that support the real estate industry, particularly for Wisdom Property, an estate company. In addition, they also provide software development services to other businesses as a software house.
-    • Developed back-office systems
-    • Designed an unstructured NoSQL database to support the real estate business
+    • Developed and designed the core business logic and database (MongoDB) for real estate management system using Express.js
     • Collaborated with the development team to brainstorm customer needs
-    • Delivered tasks every two weeks as part of the development cycle
     • Generated monthly reports on the number of estates and realty properties to help business teams conduct further analysis`,
     skills: `
     JavaScript · MongoDB · Express.js · NoSQL · Docker
