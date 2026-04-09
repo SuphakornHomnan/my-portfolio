@@ -106,7 +106,7 @@ export const experiencesInfo: ExperienceInfo[] = [
     •  Developed an in-house property management web application for the property industry using ExpressJS and connected with MongoDB, hosted on AWS EC2 servers.
     •  Collaborated with cross-functional business units via Scrum and Kanban methodologies to translate complex data requirements into technical specifications, accelerating the project delivery lifecycle by 20%.`,
     skills: `
-    JavaScript · MongoDB · Express.js · NoSQL · Docker
+    JavaScript, MongoDB, Express.js, NoSQL, Docker
         `,
     link: "https://thewisdomproperty.com/",
   },
