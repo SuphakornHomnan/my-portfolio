@@ -5,9 +5,9 @@ import { certificateItemsOne } from "../util/constant/detail.constant";
 import { SectionTitle } from "./About";
 
 export const Certificates: FC = () => (
-  <section id="certifications" className="py-16">
+  <section id="certifications" className="py-12 sm:py-16">
     <SectionTitle title="Certifications" />
-    <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3">
       {certificateItemsOne.map((cert) => (
         <CertCard key={cert.title} {...cert} />
       ))}
@@ -21,16 +21,16 @@ const CertCard: FC<CertificateItem> = ({ title, logo, company, date, links, cred
       <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg border border-gray-100">
         <Image src={logo} alt={company} layout="fill" objectFit="cover" />
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <p className="truncate text-xs font-semibold text-navy">{company}</p>
-        <p className="text-xs text-muted">{date}</p>
+        <p className="text-xs text-muted">Issued by {date}</p>
       </div>
     </div>
 
-    <p className="mt-3 text-sm font-medium leading-snug text-navy line-clamp-2">{title}</p>
+    <p className="mt-3 flex-1 text-sm font-medium leading-snug text-navy">{title}</p>
 
     {credentialId && (
-      <p className="mt-1 text-xs text-muted">ID: {credentialId}</p>
+      <p className="mt-1.5 text-xs text-muted">ID: {credentialId}</p>
     )}
 
     <a

@@ -5,9 +5,9 @@ import { projectsInfo } from "../util/constant/detail.constant";
 import { SectionTitle } from "./About";
 
 export const Projects: FC = () => (
-  <section id="projects" className="py-16">
+  <section id="projects" className="py-12 sm:py-16">
     <SectionTitle title="Projects" />
-    <div className="mt-8 grid gap-5 sm:grid-cols-2">
+    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-8 lg:gap-5">
       {projectsInfo.map((project) => (
         <ProjectCard key={project.title} {...project} />
       ))}
@@ -20,14 +20,14 @@ const ProjectCard: FC<ProjectInfo> = ({ title, logo, company, startDate, endDate
     href={link}
     target="_blank"
     rel="noopener noreferrer"
-    className="group flex flex-col rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+    className="group flex flex-col rounded-2xl bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
   >
-    <div className="flex items-center gap-4">
-      <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100">
+    <div className="flex items-center gap-3 sm:gap-4">
+      <div className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100 sm:h-12 sm:w-12">
         <Image src={logo} alt={company} layout="fill" objectFit="cover" />
       </div>
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted">{company}</p>
+      <div className="min-w-0">
+        <p className="truncate text-xs font-semibold uppercase tracking-wider text-muted">{company}</p>
         <p className="text-xs text-muted">{startDate} → {endDate}</p>
       </div>
     </div>

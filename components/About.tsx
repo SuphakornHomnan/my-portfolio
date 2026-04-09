@@ -54,27 +54,42 @@ export const SectionTitle: FC<{ title: string }> = ({ title }) => (
 const HeroSection: FC = () => (
   <section
     id="home"
-    className="flex min-h-[calc(100vh-72px)] flex-col items-center justify-center gap-12 py-16 md:flex-row md:gap-20"
+    className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center gap-10 py-12 md:flex-row md:gap-16 lg:gap-20"
   >
-    <div className="flex-1 animate-fade-up">
+    {/* Photo — shown first on mobile, second on desktop */}
+    <div className="relative flex flex-shrink-0 items-center justify-center order-first md:order-last">
+      <div className="animate-blob absolute h-52 w-52 bg-brand sm:h-64 sm:w-64 lg:h-80 lg:w-80" />
+      <div className="relative z-10 h-44 w-44 overflow-hidden rounded-blob shadow-2xl sm:h-56 sm:w-56 lg:h-72 lg:w-72">
+        <Image
+          src={headerDetail.profile}
+          alt={headerDetail.profileAlt}
+          layout="fill"
+          objectFit="cover"
+          priority
+        />
+      </div>
+    </div>
+
+    {/* Text content */}
+    <div className="flex-1 animate-fade-up text-center md:text-left">
       <span className="mb-4 inline-block rounded-full bg-brand-light px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand">
         Available for work
       </span>
-      <h1 className="mt-4 text-5xl font-extrabold leading-tight text-navy lg:text-6xl">
+      <h1 className="mt-4 text-4xl font-extrabold leading-tight text-navy sm:text-5xl lg:text-6xl">
         Hi, I&apos;m{" "}
         <span className="text-brand">{headerDetail.title.split(" ")[0]}</span>{" "}
         <span className="animate-waving-hand inline-block">&#128075;&#127995;</span>
       </h1>
-      <p className="mt-2 text-2xl font-semibold text-navy-light lg:text-3xl">
+      <p className="mt-2 text-xl font-semibold text-navy-light sm:text-2xl lg:text-3xl">
         {headerDetail.subtitle}
       </p>
-      <p className="mt-5 max-w-lg text-base leading-relaxed text-muted">
+      <p className="mt-5 mx-auto max-w-lg text-sm leading-relaxed text-muted sm:text-base md:mx-0">
         {description.trim()}
       </p>
-      <div className="mt-8 flex flex-wrap gap-4">
+      <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
         <a
           href="mailto:supakornhomnan@gmail.com"
-          className="rounded-full bg-brand px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-all duration-200 hover:bg-brand-dark"
+          className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-all duration-200 hover:bg-brand-dark"
         >
           Get in Touch
         </a>
@@ -82,12 +97,12 @@ const HeroSection: FC = () => (
           href="https://github.com/SuphakornHomnan"
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border-2 border-brand px-7 py-3 text-sm font-semibold text-brand transition-all duration-200 hover:bg-brand hover:text-white"
+          className="rounded-full border-2 border-brand px-6 py-3 text-sm font-semibold text-brand transition-all duration-200 hover:bg-brand hover:text-white"
         >
           View GitHub
         </a>
       </div>
-      <div className="mt-8 flex gap-3">
+      <div className="mt-6 flex justify-center gap-3 md:justify-start">
         {quickLinks.map((link: QuickLink) => (
           <a
             key={link.text}
@@ -102,28 +117,16 @@ const HeroSection: FC = () => (
         ))}
       </div>
     </div>
-
-    <div className="relative flex flex-shrink-0 items-center justify-center">
-      <div className="animate-blob absolute h-72 w-72 bg-brand lg:h-80 lg:w-80" />
-      <div className="relative z-10 h-64 w-64 overflow-hidden rounded-blob shadow-2xl lg:h-72 lg:w-72">
-        <Image
-          src={headerDetail.profile}
-          alt={headerDetail.profileAlt}
-          layout="fill"
-          objectFit="cover"
-          priority
-        />
-      </div>
-    </div>
   </section>
 );
 
 const AboutSection: FC = () => (
-  <section id="about" className="py-16">
+  <section id="about" className="py-12 sm:py-16">
     <SectionTitle title="About Me" />
-    <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-      <div className="rounded-2xl bg-white p-8 shadow-sm md:col-span-2">
-        <p className="text-base leading-relaxed text-muted">{description.trim()}</p>
+    <div className="mt-6 grid grid-cols-1 gap-5 lg:mt-8 lg:grid-cols-3 lg:gap-6">
+      {/* Main bio + skills — full width on mobile/tablet, 2/3 on desktop */}
+      <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:col-span-2">
+        <p className="text-sm leading-relaxed text-muted sm:text-base">{description.trim()}</p>
         <div className="mt-6 flex flex-col gap-4">
           {SKILL_TAGS.map((group) => (
             <div key={group.category}>
@@ -144,11 +147,13 @@ const AboutSection: FC = () => (
           ))}
         </div>
       </div>
-      <div className="rounded-2xl bg-white p-8 shadow-sm">
+
+      {/* Quick info sidebar — full width on mobile/tablet, 1/3 on desktop */}
+      <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
         <h4 className="mb-5 text-xs font-bold uppercase tracking-widest text-muted">
           Quick Info
         </h4>
-        <ul className="space-y-4">
+        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-1">
           {[
             { label: "Location", value: "Bangkok, Thailand" },
             { label: "Role", value: headerDetail.subtitle },

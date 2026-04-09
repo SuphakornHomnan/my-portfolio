@@ -6,9 +6,9 @@ import { experiencesInfo } from "../util/constant/detail.constant";
 import { SectionTitle } from "./About";
 
 export const Experiences: FC = () => (
-  <section id="experience" className="py-16">
+  <section id="experience" className="py-12 sm:py-16">
     <SectionTitle title="Work Experience" />
-    <div className="mt-8 flex flex-col gap-4">
+    <div className="mt-6 flex flex-col gap-4 lg:mt-8">
       {experiencesInfo.map((exp) => (
         <ExperienceCard key={exp.company} {...exp} />
       ))}
@@ -23,9 +23,9 @@ const ExperienceCard: FC<ExperienceInfo> = ({
   const lines = description.trim().split("\n").map((l) => l.trim()).filter(Boolean);
 
   return (
-    <div className="rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <div className="flex items-start gap-5">
-        <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100">
+    <div className="rounded-2xl bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-6">
+      <div className="flex items-start gap-4">
+        <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100 sm:h-14 sm:w-14">
           <Image src={img} alt={company} layout="fill" objectFit="cover" />
         </div>
         <div className="flex-1 min-w-0">
@@ -33,14 +33,14 @@ const ExperienceCard: FC<ExperienceInfo> = ({
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-navy transition-colors duration-150 hover:text-brand"
+            className="block font-semibold text-navy transition-colors duration-150 hover:text-brand leading-snug"
           >
             {position}
           </a>
           <p className="mt-0.5 text-sm font-medium text-muted">{company}</p>
-          <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
             <span>{convertDateTime(startDate, endDate)}</span>
-            <span className="h-1 w-1 rounded-full bg-gray-300" />
+            <span className="hidden h-1 w-1 rounded-full bg-gray-300 sm:block" />
             <span>{location}</span>
           </div>
         </div>
