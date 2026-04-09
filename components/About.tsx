@@ -155,7 +155,7 @@ const AboutSection: FC = () => (
             { label: "Location", value: "Bangkok, Thailand" },
             { label: "Role", value: headerDetail.subtitle },
             { label: "Experience", value: "2+ Years" },
-            { label: "Education", value: "MSc, University of Bath" },
+            { label: "Education", value: "MSc Business Analytics, University of Bath" },
           ].map((item) => (
             <li key={item.label} className="flex flex-col gap-0.5">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-gray-500">
