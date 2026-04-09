@@ -16,7 +16,7 @@ export const Certificates: FC = () => (
 );
 
 const CertCard: FC<CertificateItem> = ({ title, logo, company, date, links, credentialId }) => (
-  <div className="group flex flex-col rounded-2xl bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+  <div className="group flex flex-col rounded-2xl bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:bg-card-dark">
     <div className="flex items-center gap-3">
       <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg border border-gray-100">
         <Image src={logo} alt={company} layout="fill" objectFit="cover" />
@@ -27,7 +27,7 @@ const CertCard: FC<CertificateItem> = ({ title, logo, company, date, links, cred
       </div>
     </div>
 
-    <p className="mt-3 flex-1 text-sm font-medium leading-snug text-navy">{title}</p>
+    <p className="mt-3 flex-1 text-sm font-medium leading-snug text-navy dark:text-white">{title}</p>
 
     {credentialId && (
       <p className="mt-1.5 text-xs text-muted">ID: {credentialId}</p>

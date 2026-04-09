@@ -46,8 +46,8 @@ const SKILL_TAGS: { category: string; items: string[] }[] = [
 
 export const SectionTitle: FC<{ title: string }> = ({ title }) => (
   <div className="flex items-center gap-4">
-    <h2 className="text-2xl font-bold text-navy">{title}</h2>
-    <div className="h-px flex-1 bg-gray-200" />
+    <h2 className="text-2xl font-bold text-navy dark:text-white">{title}</h2>
+    <div className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
   </div>
 );
 
@@ -72,18 +72,18 @@ const HeroSection: FC = () => (
 
     {/* Text content */}
     <div className="flex-1 animate-fade-up text-center md:text-left">
-      <span className="mb-4 inline-block rounded-full bg-brand-light px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand">
+      <span className="mb-4 inline-block rounded-full bg-brand-light px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand dark:bg-brand/20">
         Available for work
       </span>
-      <h1 className="mt-4 text-4xl font-extrabold leading-tight text-navy sm:text-5xl lg:text-6xl">
+      <h1 className="mt-4 text-4xl font-extrabold leading-tight text-navy dark:text-white sm:text-5xl lg:text-6xl">
         Hi, I&apos;m{" "}
         <span className="text-brand">{headerDetail.title.split(" ")[0]}</span>{" "}
         <span className="animate-waving-hand inline-block">&#128075;&#127995;</span>
       </h1>
-      <p className="mt-2 text-xl font-semibold text-navy-light sm:text-2xl lg:text-3xl">
+      <p className="mt-2 text-xl font-semibold text-navy-light dark:text-gray-300 sm:text-2xl lg:text-3xl">
         {headerDetail.subtitle}
       </p>
-      <p className="mt-5 mx-auto max-w-lg text-sm leading-relaxed text-muted sm:text-base md:mx-0">
+      <p className="mt-5 mx-auto max-w-lg text-sm leading-relaxed text-muted dark:text-gray-400 sm:text-base md:mx-0">
         {description.trim()}
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
@@ -110,7 +110,7 @@ const HeroSection: FC = () => (
             target="_blank"
             rel="noopener noreferrer"
             aria-label={link.text}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-muted shadow-sm transition-all duration-200 hover:bg-brand hover:text-white hover:shadow-md"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-muted shadow-sm transition-all duration-200 hover:bg-brand hover:text-white hover:shadow-md dark:bg-[#1a1f2e] dark:text-gray-400 dark:hover:bg-brand dark:hover:text-white"
           >
             {SOCIAL_ICONS[link.text]}
           </a>
@@ -125,20 +125,17 @@ const AboutSection: FC = () => (
     <SectionTitle title="About Me" />
     <div className="mt-6 grid grid-cols-1 gap-5 lg:mt-8 lg:grid-cols-3 lg:gap-6">
       {/* Main bio + skills — full width on mobile/tablet, 2/3 on desktop */}
-      <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:col-span-2">
-        <p className="text-sm leading-relaxed text-muted sm:text-base">{description.trim()}</p>
+      <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-card-dark sm:p-8 lg:col-span-2">
+        <p className="text-sm leading-relaxed text-muted dark:text-gray-400 sm:text-base">{description.trim()}</p>
         <div className="mt-6 flex flex-col gap-4">
           {SKILL_TAGS.map((group) => (
             <div key={group.category}>
-              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-muted">
+              <p className="mb-2 text-xs font-bold uppercase tracking-widest text-muted dark:text-gray-500">
                 {group.category}
               </p>
               <div className="flex flex-wrap gap-2">
                 {group.items.map((tag) => (
-                  <span
-                    key={tag}
-                    className="cursor-default rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand transition-all duration-200 hover:bg-brand hover:text-white"
-                  >
+                  <span key={tag} className="tag-chip">
                     {tag}
                   </span>
                 ))}
@@ -149,8 +146,8 @@ const AboutSection: FC = () => (
       </div>
 
       {/* Quick info sidebar — full width on mobile/tablet, 1/3 on desktop */}
-      <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
-        <h4 className="mb-5 text-xs font-bold uppercase tracking-widest text-muted">
+      <div className="rounded-2xl bg-white p-6 shadow-sm dark:bg-[#1a1f2e] sm:p-8">
+        <h4 className="mb-5 text-xs font-bold uppercase tracking-widest text-muted dark:text-gray-500">
           Quick Info
         </h4>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -161,10 +158,10 @@ const AboutSection: FC = () => (
             { label: "Education", value: "MSc, University of Bath" },
           ].map((item) => (
             <li key={item.label} className="flex flex-col gap-0.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted dark:text-gray-500">
                 {item.label}
               </span>
-              <span className="text-sm font-medium text-navy">{item.value}</span>
+              <span className="text-sm font-medium text-navy dark:text-gray-200">{item.value}</span>
             </li>
           ))}
         </ul>
@@ -175,7 +172,7 @@ const AboutSection: FC = () => (
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl border border-gray-100 px-4 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-brand hover:text-brand"
+              className="flex items-center gap-2 rounded-xl border border-gray-100 px-4 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-brand hover:text-brand dark:border-gray-700 dark:text-gray-300 dark:hover:border-brand dark:hover:text-brand"
             >
               <span className="text-brand">{SOCIAL_ICONS[link.text]}</span>
               {link.text}
@@ -195,7 +192,7 @@ export const PageComponents: FC = () => (
     <Experiences />
     <Projects />
     <Certificates />
-    <footer className="py-10 text-center text-sm text-muted">
+    <footer className="py-10 text-center text-sm text-muted dark:text-gray-500">
       &copy; {new Date().getFullYear()} Suphakorn Homnan &middot; Built with Next.js &amp; TypeScript
     </footer>
   </>

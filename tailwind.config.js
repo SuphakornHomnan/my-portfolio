@@ -4,6 +4,7 @@ module.exports = {
     "./pages/**/*.{js,ts,jsx,tsx}",
     "./components/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -15,6 +16,9 @@ module.exports = {
         navy: "#0D1B2A",
         "navy-light": "#1C2F45",
         muted: "#6B7A99",
+        card: {
+          dark: "#1a1f2e",
+        },
       },
       fontFamily: {
         sans: ["Inter", ...fontFamily.sans],

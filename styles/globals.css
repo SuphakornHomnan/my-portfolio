@@ -12,9 +12,25 @@ body {
   background-color: #f0f4ff;
   color: #0D1B2A;
   font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* custom scrollbar */
+.dark body {
+  background-color: #0f1117;
+  color: #e2e8f0;
+}
+
+/* custom scrollbar — light */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #f0f4ff; }
 ::-webkit-scrollbar-thumb { background: #3B6EF8; border-radius: 99px; }
+
+/* custom scrollbar — dark */
+.dark ::-webkit-scrollbar-track { background: #0f1117; }
+.dark ::-webkit-scrollbar-thumb { background: #3B6EF8; }
+
+@layer components {
+  .tag-chip {
+    @apply cursor-default rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand transition-all duration-200 hover:bg-brand hover:text-white dark:bg-brand/20 dark:hover:bg-brand;
+  }
+}

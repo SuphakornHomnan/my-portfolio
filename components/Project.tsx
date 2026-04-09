@@ -20,7 +20,7 @@ const ProjectCard: FC<ProjectInfo> = ({ title, logo, company, startDate, endDate
     href={link}
     target="_blank"
     rel="noopener noreferrer"
-    className="group flex flex-col rounded-2xl bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
+    className="group flex flex-col rounded-2xl bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-card-dark sm:p-6"
   >
     <div className="flex items-center gap-3 sm:gap-4">
       <div className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100 sm:h-12 sm:w-12">
@@ -32,7 +32,7 @@ const ProjectCard: FC<ProjectInfo> = ({ title, logo, company, startDate, endDate
       </div>
     </div>
 
-    <h3 className="mt-4 text-sm font-bold leading-snug text-navy transition-colors duration-150 group-hover:text-brand">
+    <h3 className="mt-4 text-sm font-bold leading-snug text-navy transition-colors duration-150 group-hover:text-brand dark:text-white">
       {title}
     </h3>
 
@@ -42,7 +42,7 @@ const ProjectCard: FC<ProjectInfo> = ({ title, logo, company, startDate, endDate
 
     <div className="mt-4 flex flex-wrap gap-2">
       {skills.trim().split(",").map((s) => s.trim()).filter(Boolean).map((skill) => (
-        <span key={skill} className="rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand">
+        <span key={skill} className="tag-chip">
           {skill}
         </span>
       ))}

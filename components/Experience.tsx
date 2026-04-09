@@ -23,7 +23,7 @@ const ExperienceCard: FC<ExperienceInfo> = ({
   const lines = description.trim().split("\n").map((l) => l.trim()).filter(Boolean);
 
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-6">
+    <div className="rounded-2xl bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:bg-card-dark sm:p-6">
       <div className="flex items-start gap-4">
         <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100 sm:h-14 sm:w-14">
           <Image src={img} alt={company} layout="fill" objectFit="cover" />
@@ -33,7 +33,7 @@ const ExperienceCard: FC<ExperienceInfo> = ({
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="block font-semibold text-navy transition-colors duration-150 hover:text-brand leading-snug"
+            className="block font-semibold text-navy transition-colors duration-150 hover:text-brand leading-snug dark:text-white"
           >
             {position}
           </a>
@@ -66,10 +66,7 @@ const ExperienceCard: FC<ExperienceInfo> = ({
 
       <div className="mt-4 flex flex-wrap gap-2">
         {skills.trim().split(",").map((s) => s.trim()).filter(Boolean).map((skill) => (
-          <span
-            key={skill}
-            className="rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand"
-          >
+          <span key={skill} className="tag-chip">
             {skill}
           </span>
         ))}
