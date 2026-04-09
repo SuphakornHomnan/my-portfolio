@@ -22,7 +22,7 @@ const CertCard: FC<CertificateItem> = ({ title, logo, company, date, links, cred
         <Image src={logo} alt={company} layout="fill" objectFit="cover" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-semibold text-navy">{company}</p>
+        <p className="truncate text-xs font-semibold text-muted">{company}</p>
         <p className="text-xs text-muted">Issued by {date}</p>
       </div>
     </div>
