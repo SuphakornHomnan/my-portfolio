@@ -3,66 +3,31 @@ import { FC } from "react";
 import { convertDateTime } from "../util/handle-date";
 import { EducationInfo } from "../interfaces";
 import { infoList } from "../util/constant/detail.constant";
+import { SectionTitle } from "./About";
 
-export const Educations: FC = () => {
-  return (
-    <div className="mt-5 flex flex-col rounded-lg bg-zinc-700">
-      <h3 className="m-4 text-lg font-semibold uppercase tracking-wide text-zinc-50 transition duration-300 hover:translate-x-3 hover:underline">
-        Educations
-      </h3>
-      <div className="h-[220px] list-none space-y-1 overflow-y-auto">
-        {infoList.map(({ logo, title, degree, startDate, endDate, grade }) => (
-          <div key={title}>
-            <EducationSection
-              logo={logo}
-              title={title}
-              degree={degree}
-              startDate={startDate}
-              endDate={endDate}
-              grade={grade}
-            />
-          </div>
-        ))}
-      </div>
+export const Educations: FC = () => (
+  <section id="education" className="py-16">
+    <SectionTitle title="Education" />
+    <div className="mt-8 flex flex-col gap-4">
+      {infoList.map((item) => (
+        <EducationCard key={item.title} {...item} />
+      ))}
     </div>
-  );
-};
+  </section>
+);
 
-const EducationSection: FC<EducationInfo> = ({
-  logo,
-  title,
-  degree,
-  startDate,
-  endDate,
-  grade,
-}) => {
-  return (
-    <div className="ml-5 flex flex-row p-1 lg:p-2">
-      <div className="relative h-14 w-1/5 transition duration-200 ease-in hover:scale-110 md:h-16 md:w-16 lg:h-20 lg:w-20">
-        <Image
-          src={logo}
-          alt={title}
-          layout="fill"
-          objectFit="cover"
-          className="rounded-lg"
-        />
-      </div>
-      <div className="ml-2 w-4/5">
-        <div className="trasition font-medium text-zinc-50 duration-200 hover:-translate-y-0.5 hover:text-[#3EC2EC]">
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm lg:text-base"
-          >
-            {title}
-          </a>
-        </div>
-        <p className="text-xs text-zinc-50 lg:text-sm">{degree}</p>
-        <p className="text-xs text-[#D2DADE] lg:text-sm">
-          {convertDateTime(startDate, endDate)}
-        </p>
-        <p className="text-xs text-zinc-50 lg:text-sm">Grade: {grade}</p>
-      </div>
+const EducationCard: FC<EducationInfo> = ({ logo, title, degree, startDate, endDate, grade }) => (
+  <div className="flex items-start gap-5 rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100">
+      <Image src={logo} alt={title} layout="fill" objectFit="cover" />
     </div>
-  );
-};
+    <div className="flex-1 min-w-0">
+      <p className="font-semibold text-navy">{title}</p>
+      <p className="mt-0.5 text-sm text-muted">{degree}</p>
+      <p className="mt-1 text-xs text-muted">{convertDateTime(startDate, endDate)}</p>
+    </div>
+    <span className="flex-shrink-0 rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand">
+      GPA / Grade: {grade}
+    </span>
+  </div>
+);

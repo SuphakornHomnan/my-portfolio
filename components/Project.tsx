@@ -1,88 +1,58 @@
 import Image from "next/image";
 import { FC } from "react";
-import { DescriptionExpand } from "../util/text-expand";
 import { ProjectInfo } from "../interfaces";
 import { projectsInfo } from "../util/constant/detail.constant";
+import { SectionTitle } from "./About";
 
 export const Projects: FC = () => (
-  <div className="mt-5 flex flex-col rounded-lg bg-zinc-700">
-    <h3 className="m-4 text-lg font-semibold uppercase tracking-wide text-zinc-50 transition duration-300 hover:translate-x-3 hover:underline">
-      Project
-    </h3>
-    <div className="h-auto list-none space-y-1 overflow-y-auto">
-      {projectsInfo.map(
-        ({
-          title,
-          logo,
-          company,
-          startDate,
-          endDate,
-          description,
-          skills,
-          link,
-        }) => (
-          <div key={company}>
-            <ProjectSection
-              title={title}
-              logo={logo}
-              company={company}
-              startDate={startDate}
-              endDate={endDate}
-              description={description}
-              skills={skills}
-              link={link}
-            />
-          </div>
-        )
-      )}
+  <section id="projects" className="py-16">
+    <SectionTitle title="Projects" />
+    <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      {projectsInfo.map((project) => (
+        <ProjectCard key={project.title} {...project} />
+      ))}
     </div>
-  </div>
+  </section>
 );
 
-const ProjectSection: FC<ProjectInfo> = ({
-  title,
-  logo,
-  company,
-  description,
-  skills,
-  link,
-}) => {
-  return (
-    <div className="ml-5 flex flex-row p-1 lg:p-2">
-      <div className="relative h-14 w-1/5 transition duration-200 ease-in hover:scale-110 md:h-16 md:w-16 lg:h-20 lg:w-20">
-        <Image
-          src={logo}
-          alt={company}
-          layout="fill"
-          objectFit="cover"
-          className="rounded-lg"
-        />
+const ProjectCard: FC<ProjectInfo> = ({ title, logo, company, startDate, endDate, description, skills, link }) => (
+  <a
+    href={link}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group flex flex-col rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+  >
+    <div className="flex items-center gap-4">
+      <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100">
+        <Image src={logo} alt={company} layout="fill" objectFit="cover" />
       </div>
-      <div className="ml-2 w-4/5">
-        <div className="trasition font-medium text-zinc-50 duration-200 hover:-translate-y-0.5 hover:text-[#3EC2EC]">
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm lg:text-base"
-          >
-            {title}
-          </a>
-        </div>
-        <p className="text-xs text-zinc-50 lg:text-sm">{company}</p>
-        {description && (
-          <div className="text-xs text-zinc-50 lg:text-sm">
-            <DescriptionExpand description={description} />
-          </div>
-        )}
-
-        <p className="mt-1.5 text-sm font-bold text-zinc-50 lg:mt-2 lg:text-base">
-          Skills:{" "}
-          <span className="text-xs font-thin lg:text-sm lg:font-normal">
-            {skills}
-          </span>
-        </p>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted">{company}</p>
+        <p className="text-xs text-muted">{startDate} → {endDate}</p>
       </div>
     </div>
-  );
-};
+
+    <h3 className="mt-4 text-sm font-bold leading-snug text-navy transition-colors duration-150 group-hover:text-brand">
+      {title}
+    </h3>
+
+    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted">
+      {description.trim().split("\n").map((l) => l.trim()).filter(Boolean).join(" ")}
+    </p>
+
+    <div className="mt-4 flex flex-wrap gap-2">
+      {skills.trim().split(",").map((s) => s.trim()).filter(Boolean).map((skill) => (
+        <span key={skill} className="rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand">
+          {skill}
+        </span>
+      ))}
+    </div>
+
+    <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-brand">
+      View Project
+      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth={2.5}>
+        <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+  </a>
+);

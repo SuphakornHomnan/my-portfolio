@@ -1,99 +1,78 @@
 import Image from "next/image";
-import { FC } from "react";
+import { FC, Fragment, useState } from "react";
 import { convertDateTime } from "../util/handle-date";
-import { DescriptionExpand } from "../util/text-expand";
 import { ExperienceInfo } from "../interfaces";
 import { experiencesInfo } from "../util/constant/detail.constant";
+import { SectionTitle } from "./About";
 
-export const Experiences: FC = () => {
-  return (
-    <div className="mt-5 flex flex-col rounded-lg bg-zinc-700">
-      <h3 className="m-4 text-lg font-semibold uppercase tracking-wide text-zinc-50 transition duration-300 hover:translate-x-3 hover:underline">
-        Work Experiences
-      </h3>
-      <div className="h-auto list-none space-y-1 overflow-y-auto">
-        {experiencesInfo.map(
-          ({
-            img,
-            position,
-            company,
-            startDate,
-            endDate,
-            location,
-            description,
-            skills,
-            link,
-          }) => (
-            <div key={company}>
-              <ExperienceSection
-                img={img}
-                position={position}
-                company={company}
-                startDate={startDate}
-                endDate={endDate}
-                location={location}
-                description={description}
-                skills={skills}
-                link={link}
-              />
-            </div>
-          )
-        )}
-      </div>
+export const Experiences: FC = () => (
+  <section id="experience" className="py-16">
+    <SectionTitle title="Work Experience" />
+    <div className="mt-8 flex flex-col gap-4">
+      {experiencesInfo.map((exp) => (
+        <ExperienceCard key={exp.company} {...exp} />
+      ))}
     </div>
-  );
-};
+  </section>
+);
 
-const ExperienceSection: FC<ExperienceInfo> = ({
-  img,
-  position,
-  company,
-  startDate,
-  endDate,
-  location,
-  description,
-  skills,
-  link,
+const ExperienceCard: FC<ExperienceInfo> = ({
+  img, position, company, startDate, endDate, location, description, skills, link,
 }) => {
+  const [expanded, setExpanded] = useState(false);
+  const lines = description.trim().split("\n").map((l) => l.trim()).filter(Boolean);
+
   return (
-    <div className="ml-5 flex flex-row p-1 lg:p-2">
-      <div className="relative h-14 w-1/5 transition duration-200 ease-in hover:scale-110 md:h-16 md:w-16 lg:h-20 lg:w-20">
-        <Image
-          src={img}
-          alt={company}
-          layout="fill"
-          objectFit="cover"
-          className="rounded-lg"
-        />
-      </div>
-      <div className="ml-2 w-4/5">
-        <div className="trasition font-medium text-zinc-50 duration-200 hover:-translate-y-0.5 hover:text-[#3EC2EC]">
+    <div className="rounded-2xl bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      <div className="flex items-start gap-5">
+        <div className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-xl border border-gray-100">
+          <Image src={img} alt={company} layout="fill" objectFit="cover" />
+        </div>
+        <div className="flex-1 min-w-0">
           <a
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm lg:text-base"
+            className="font-semibold text-navy transition-colors duration-150 hover:text-brand"
           >
             {position}
           </a>
-        </div>
-        <p className="text-xs text-zinc-50 lg:text-sm">{company}</p>
-        <p className="text-xs text-[#D2DADE] lg:text-sm">
-          {convertDateTime(startDate, endDate)}
-        </p>
-        <p className="text-xs text-[#D2DADE] lg:text-sm">{location}</p>
-        {description && (
-          <div className="text-xs text-zinc-50 lg:text-sm">
-            <DescriptionExpand description={description} />
+          <p className="mt-0.5 text-sm font-medium text-muted">{company}</p>
+          <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted">
+            <span>{convertDateTime(startDate, endDate)}</span>
+            <span className="h-1 w-1 rounded-full bg-gray-300" />
+            <span>{location}</span>
           </div>
-        )}
+        </div>
+      </div>
 
-        <p className="mt-1.5 text-sm font-bold text-zinc-50 lg:mt-2 lg:text-base">
-          Skills:{" "}
-          <span className="text-xs font-thin lg:text-sm lg:font-normal">
-            {skills}
+      {description && (
+        <div className="mt-4 text-sm text-muted">
+          {(expanded ? lines : lines.slice(0, 2)).map((line, i) => (
+            <Fragment key={i}>
+              <p className="mt-1">{line}</p>
+            </Fragment>
+          ))}
+          {lines.length > 2 && (
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="mt-2 text-xs font-semibold text-brand hover:underline"
+            >
+              {expanded ? "Show less ↑" : `Show more (${lines.length - 2} more) ↓`}
+            </button>
+          )}
+        </div>
+      )}
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        {skills.trim().split(",").map((s) => s.trim()).filter(Boolean).map((skill) => (
+          <span
+            key={skill}
+            className="rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand"
+          >
+            {skill}
           </span>
-        </p>
+        ))}
       </div>
     </div>
   );

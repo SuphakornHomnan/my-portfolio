@@ -7,12 +7,6 @@ import {
   CertificateItem,
 } from "../../interfaces";
 
-export const languages: string[] = [
-  "Advanced: Javascript, Typescript, SQL",
-  "Intermediated: VBA, Python, R, Looker studio, Tableau, Docker, English (TOEIC 745)",
-  "Soft skills: Problem-solving, Negotiate, Adaptability, Result-driven",
-];
-
 export const quickLinks: QuickLink[] = [
   {
     text: "Github",
@@ -26,17 +20,13 @@ export const quickLinks: QuickLink[] = [
 ];
 
 export const description = `
-  Data Consultant with a strong foundation in Business Analytics from Bath University. 
-  I specialize in using SQL and Python to build ETL effectively with various data sources (BigQuery), 
-  driving data quality and providing actionable data. With proven experience in the Educational Tech projects, 
-  I currently working on the InsurerTech as a Data Analyst, responsible for ensuring data quality and 
-  managing data pipelines before implementing dashboards to uncover hidden insights. 
+  Data Specialist and Software Engineer with 2+ years of experience in InsureTech and EdTech, delivering measurable business impact through data transformation and workflow automation. Partnered with cross-functional teams to reduce cloud overhead by 60% and improve operational efficiency by 50%. Skilled in BigQuery, dbt, and NestJS, with a Master’s in Business Analytics from the University of Bath and a strong focus on enabling data-driven executive decisions.
 `;
 
 export const headerDetail: HeaderDetail = {
   profile: "/me.jpg",
   profileAlt: "Nice",
-  subtitle: "Data Consultant",
+  subtitle: "Data Analyst",
   title: "Suphakorn Homnan",
 };
 
@@ -61,7 +51,7 @@ export const infoList: EducationInfo[] = [
     logo: "/acl.png",
     title: "Assumption College Lampang",
     degree: "High School",
-    startDate: "2014-05",
+    startDate: "2011-05",
     endDate: "2017-02",
     grade: 3.38,
   },
@@ -75,12 +65,13 @@ export const experiencesInfo: ExperienceInfo[] = [
     startDate: "2025-08",
     endDate: "",
     location: "Bangkok, Thailand · On-site",
-    description: `
-    • Solve daily ad-hoc requests from Business Development and Management teams by preparing and analyzing motor insurance data to support their requirements
-    • Calculated and validated monthly motor sales agent's commissions, and negotiated results with sales supervisors and managers
-    • Designed and implemented robust data pipelines and semi-automated sheets reducing daily manual tasks by 50–60%
-    • Restore dbt cloud pipeline to achieve a job success rate of 90–95%, and save cost 50% monthly
-    • Built and maintained interactive dashboards for management teams across Sales, Marketing, and Business Intelligence departments
+    description: `Rabbit Care is Thailand's leading online insurance (InsurTech) and financial product comparison platform (FinTech). Rabbit Care envisions becoming the foremost online insurance and financial product comparison platform in Southeast Asia, empowering customers in multiple Southeast Asian countries, including Vietnam, Malaysia, Singapore and the Philippines.
+    • Spearheaded the end-to-end audit and negotiation process for 400+ motor telesales commissions, collaborating closely with HR and 20+ Sales Supervisors to guarantee 100% accuracy in monthly payroll.
+    • Presented cloud cost-optimization strategies to management, achieving a 65–80% reduction (approx. ฿13K/month) in BigQuery overhead through the implementation of refined data scanning.
+    • Ensured data quality by converting complex multi-source payment fee data into clear financial insights for leadership, resolving ad-hoc queries to secure the precise collection of support budgets.
+    • Orchestrated the restoration of dbt Cloud pipelines, increasing success rates from 0% to 95%, and advocated for 4+ ETL scripts on GCP Cloud Run to automate daily reporting.
+    • Designed and socialized 5+ interactive Looker Studio dashboards, providing Sales and Marketing teams with real-time KPI visibility and effectively explaining data trends to facilitate executive decision-making.
+    • Consulted with the Sales Management team to translate business requirements into optimal data solutions, querying BigQuery raw data to generate actionable strategic insights.
     `,
     link: "https://rabbitcare.com/",
     skills: `
@@ -97,7 +88,7 @@ export const experiencesInfo: ExperienceInfo[] = [
     description: `Larngear Technology has demonstrated unwavering commitment to the research and development of cutting-edge Augmented Reality (AR) solutions, thereby cementing its position as one of the foremost providers of AR solutions worldwide.
       • Developed an internal Learning Management System (LMS) for food industry corporations on docker containerization environment
       • Wrote SQL queries to manage and organize data in the back-office system
-      • Planned tasks for an agile workflow in two-week sprints with the project manager
+      • Facilitated software delivery via Jira (Sprint Planning), reducing project delays by 15% through optimized requirement mapping.
 `,
     skills: `
     Next.js, NestJS, Docker, Project Management, Jira, SQL
@@ -112,9 +103,8 @@ export const experiencesInfo: ExperienceInfo[] = [
     endDate: "2022-07",
     location: "Chiang Mai, Thailand · Hybrid",
     description: `This company specializes in developing applications that support the real estate industry, particularly for Wisdom Property, an estate company. In addition, they also provide software development services to other businesses as a software house.
-    • Developed and designed the core business logic and database (MongoDB) for real estate management system using Express.js
-    • Collaborated with the development team to brainstorm customer needs
-    • Generated monthly reports on the number of estates and realty properties to help business teams conduct further analysis`,
+    •  Developed an in-house property management web application for the property industry using ExpressJS and connected with MongoDB, hosted on AWS EC2 servers.
+    •  Collaborated with cross-functional business units via Scrum and Kanban methodologies to translate complex data requirements into technical specifications, accelerating the project delivery lifecycle by 20%.`,
     skills: `
     JavaScript · MongoDB · Express.js · NoSQL · Docker
         `,
@@ -131,12 +121,7 @@ export const projectsInfo: ProjectInfo[] = [
     startDate: "2024-06",
     endDate: "2024-08",
     description: `
-  •  Collected raw TikTok data using a data scraping technique
-  •  Preprocessed text data by removing punctuation, emojis, stopwords, non-English text, and applying lemmatization approach
-  •  Implemented TF-IDF and PCA to transform text data into a distance matrix for machine learning models, improving feature extraction for training
-  •  Built K-means, Hierarchical Clustering, and LDA topic modeling to categorize TikTok videos
-  •  Selected the LDA model, as K-means and Hierarchical Clustering led to overfitting when visualizing clustering results
-  •  Presented insights on the top three popular video categories: Entertainment, Social Media, and Humour
+  Analyzed a 10K+ record TikTok dataset using TF-IDF and K-means clustering to identify content segments and drive engagement insights.
   `,
     skills: `
   Exploratory Data Analysis, Text Mining, Text Clustering, Text preprocessing, Data Visualization
@@ -150,13 +135,10 @@ export const projectsInfo: ProjectInfo[] = [
     startDate: "2023-12",
     endDate: "2024-01",
     description: `
-    • Explored data using statistical descriptive summaries and decomposition to identify trends and seasonal patterns
-    • Built Regression, ETS, and ARIMA models with a single-batch time series dataset
-    • Developed Auto ETS, Auto ARIMA, and a model selection strategy for 100-batch time series data
-    • Implemented cross-validation to train Auto ETS and Auto ARIMA, utilizing parallel execution to reduce computation time (originally over an hour, reduced to 25.16 minutes)    
+    Built an automated time-series framework (ARIMA/ETS) using parallel processing, achieving a 3x acceleration in cross-validation training cycles.   
   `,
     skills: `
-    Forecasting, Data Modeling, R (Programming Language), Analytical Skills
+    Forecasting, Regression, ETS, ARIMA, R (Programming Language)
   `,
     link: "https://drive.google.com/file/d/1BjkRMGJvAiFtzgCJ9ze-lCJci9WqO7a2/view",
   },
