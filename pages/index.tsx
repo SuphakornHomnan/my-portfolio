@@ -1,5 +1,7 @@
+import type { NextPage } from "next";
 import { Layout, PageComponents } from "../components";
-const Homepage = () => {
+
+const Homepage: NextPage = () => {
   return (
     <Layout>
       <PageComponents />

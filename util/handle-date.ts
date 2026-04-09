@@ -1,5 +1,17 @@
-function convertDateToString(date) {
-  let [year, month] = date.split("-");
+interface YearMonth {
+  startYear: number;
+  startMonth: number;
+  endYear: number;
+  endMonth: number;
+}
+
+interface Duration {
+  durationYears: number;
+  durationMonths: number;
+}
+
+function convertDateToString(date: string): string {
+  const [year, month] = date.split("-");
   switch (month) {
     case "01":
       return `January ${year}`;
@@ -26,21 +38,17 @@ function convertDateToString(date) {
     case "12":
       return `December ${year}`;
     default:
-      break;
+      return "";
   }
 }
 
-function formatYYYYMM(date) {
+function formatYYYYMM(date: Date): string {
   const year = date.getFullYear();
-  let month = date.getMonth() + 1;
-
-  // Add leading zeros to the month value if necessary
-  month = month.toString().padStart(2, "0");
-
+  const month = (date.getMonth() + 1).toString().padStart(2, "0");
   return `${year}-${month}`;
 }
 
-export function convertDateTime(start, end) {
+export function convertDateTime(start: string, end: string): string {
   if (end === "") {
     return `${convertDateToString(start)} - Present · ${durationDisplay(
       start,
@@ -53,7 +61,10 @@ export function convertDateTime(start, end) {
   }
 }
 
-export function convertYearMonth(startDates, endDates) {
+export function convertYearMonth(
+  startDates: string[],
+  endDates: string[]
+): YearMonth {
   const startYear = parseInt(startDates[0], 10);
   const startMonth = parseInt(startDates[1], 10);
   const endYear = parseInt(endDates[0], 10);
@@ -67,7 +78,7 @@ export function convertYearMonth(startDates, endDates) {
   };
 }
 
-export function calculateDuration(dateObj) {
+export function calculateDuration(dateObj: YearMonth): Duration {
   const { startYear, startMonth, endYear, endMonth } = dateObj;
   let durationYears = endYear - startYear;
   let durationMonths = endMonth - startMonth;
@@ -82,22 +93,20 @@ export function calculateDuration(dateObj) {
   };
 }
 
-export function pluralize(num, word) {
-  // Add an "s" to the word if the number is not 1
+export function pluralize(num: number, word: string): string {
   if (num === 0) {
     return "";
   }
   if (num > 1) {
     word += "s";
   }
-  // Return the number and the pluralized word
   return `${num} ${word}`;
 }
 
 /*
   Input start, end = format(yyyy,mm) -> "2022-05"
 */
-export function durationDisplay(start, end) {
+export function durationDisplay(start: string, end: string): string {
   const startDates = start.split("-");
   const endDates = end.split("-");
 

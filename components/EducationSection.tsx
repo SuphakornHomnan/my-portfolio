@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { FC } from "react";
 import { convertDateTime } from "../util/handle-date";
+import { EducationInfo } from "../interfaces";
 import { infoList } from "../util/constant/detail.constant";
 
-export const Educations = () => {
+export const Educations: FC = () => {
   return (
     <div className="mt-5 flex flex-col rounded-lg bg-zinc-700">
       <h3 className="m-4 text-lg font-semibold uppercase tracking-wide text-zinc-50 transition duration-300 hover:translate-x-3 hover:underline">
@@ -26,7 +28,7 @@ export const Educations = () => {
   );
 };
 
-const EducationSection = ({
+const EducationSection: FC<EducationInfo> = ({
   logo,
   title,
   degree,

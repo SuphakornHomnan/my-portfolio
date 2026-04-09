@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { FC } from "react";
 import { Certificates } from "./CertificateSection";
 import { Experiences } from "./Experience";
 import { Educations } from "./EducationSection";
 import { Projects } from "./Project";
+import { QuickLink } from "../interfaces";
 import {
   languages,
   quickLinks,
@@ -11,7 +13,7 @@ import {
 } from "../util/constant/detail.constant";
 import { TextExpand } from "../util/text-expand";
 
-const AboutHeader = () => {
+const AboutHeader: FC = () => {
   return (
     <header className="flex w-full flex-wrap">
       <div className="mr 8 relative mb-8 h-52 w-full transition duration-200 ease-in hover:scale-110 sm:h-32 sm:w-32">
@@ -37,7 +39,7 @@ const AboutHeader = () => {
   );
 };
 
-const SecondParagraph = () => {
+const SecondParagraph: FC = () => {
   return (
     <div className="grid grid-cols-7 gap-8">
       <div className="col-span-7 flex max-w-xl flex-col lg:col-span-3">
@@ -57,7 +59,7 @@ const SecondParagraph = () => {
           Skills
         </h3>
         <ul className="list-none space-y-1">
-          {languages.map((lang) => (
+          {languages.map((lang: string) => (
             <li
               key={lang}
               className="text-sm text-zinc-400 transition duration-200 hover:translate-x-1 hover:text-zinc-300"
@@ -72,7 +74,7 @@ const SecondParagraph = () => {
           Quick Links
         </h3>
         <ul className="list-none space-y-1">
-          {quickLinks.map((link) => (
+          {quickLinks.map((link: QuickLink) => (
             <li
               key={link.text}
               className="text-sm text-[#fbbf80] transition duration-300 hover:translate-x-3 hover:underline"
@@ -88,7 +90,7 @@ const SecondParagraph = () => {
   );
 };
 
-export const PageComponents = () => {
+export const PageComponents: FC = () => {
   return (
     <section className="bg-zinc-800 p-10 lg:p-20">
       <AboutHeader />

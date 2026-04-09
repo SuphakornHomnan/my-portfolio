@@ -1,10 +1,16 @@
-import { useState, Fragment } from "react";
+import { useState, Fragment, FC, MouseEvent } from "react";
+
+interface TruncateDescriptionProps {
+  description: string | undefined | null;
+  maxLength: number;
+  isTruncated: boolean;
+}
 
 export const truncateDescription = ({
   description,
   maxLength,
   isTruncated,
-}) => {
+}: TruncateDescriptionProps): string => {
   if (description === undefined || description === null) {
     return "";
   }
@@ -15,7 +21,13 @@ export const truncateDescription = ({
   return isTruncated ? `${description.slice(0, maxLength)}` : description;
 };
 
-export const TextExpand = ({ text, maxLength, className }) => {
+interface TextExpandProps {
+  text: string;
+  maxLength: number;
+  className?: string;
+}
+
+export const TextExpand: FC<TextExpandProps> = ({ text, maxLength, className }) => {
   const [isTruncated, setIsTruncated] = useState(true);
 
   const toggleTruncate = () => setIsTruncated(!isTruncated);
@@ -30,11 +42,14 @@ export const TextExpand = ({ text, maxLength, className }) => {
       </p>
       {showLink && (
         <button
-          href="#"
           onClick={toggleTruncate}
           style={{ color: "#06B2F7", marginLeft: "5px" }}
-          onMouseEnter={(e) => (e.target.style.color = "#FFFFFF")}
-          onMouseLeave={(e) => (e.target.style.color = "#06B2F7")}
+          onMouseEnter={(e: MouseEvent<HTMLButtonElement>) =>
+            ((e.target as HTMLButtonElement).style.color = "#FFFFFF")
+          }
+          onMouseLeave={(e: MouseEvent<HTMLButtonElement>) =>
+            ((e.target as HTMLButtonElement).style.color = "#06B2F7")
+          }
         >
           ...See {linkText}
         </button>
@@ -43,7 +58,11 @@ export const TextExpand = ({ text, maxLength, className }) => {
   );
 };
 
-export const DescriptionExpand = ({ description }) => {
+interface DescriptionExpandProps {
+  description: string;
+}
+
+export const DescriptionExpand: FC<DescriptionExpandProps> = ({ description }) => {
   const [isTruncated, setIsTruncated] = useState(true);
 
   const toggleTruncate = () => setIsTruncated(!isTruncated);
@@ -55,8 +74,12 @@ export const DescriptionExpand = ({ description }) => {
           <button
             onClick={toggleTruncate}
             style={{ color: "#06B2F7", marginLeft: "5px" }}
-            onMouseEnter={(e) => (e.target.style.color = "#FFFFFF")}
-            onMouseLeave={(e) => (e.target.style.color = "#06B2F7")}
+            onMouseEnter={(e: MouseEvent<HTMLButtonElement>) =>
+              ((e.target as HTMLButtonElement).style.color = "#FFFFFF")
+            }
+            onMouseLeave={(e: MouseEvent<HTMLButtonElement>) =>
+              ((e.target as HTMLButtonElement).style.color = "#06B2F7")
+            }
             type="button"
           >
             ...See More

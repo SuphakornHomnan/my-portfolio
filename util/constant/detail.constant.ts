@@ -1,9 +1,19 @@
-export const languages = [
+import {
+  QuickLink,
+  HeaderDetail,
+  EducationInfo,
+  ExperienceInfo,
+  ProjectInfo,
+  CertificateItem,
+} from "../../interfaces";
+
+export const languages: string[] = [
   "Advanced: Javascript, Typescript, SQL",
   "Intermediated: VBA, Python, R, Looker studio, Tableau, Docker, English (TOEIC 745)",
   "Soft skills: Problem-solving, Negotiate, Adaptability, Result-driven",
 ];
-export const quickLinks = [
+
+export const quickLinks: QuickLink[] = [
   {
     text: "Github",
     href: "https://github.com/SuphakornHomnan",
@@ -23,14 +33,14 @@ export const description = `
   managing data pipelines before implementing dashboards to uncover hidden insights. 
 `;
 
-export const headerDetail = {
+export const headerDetail: HeaderDetail = {
   profile: "/me.jpg",
   profileAlt: "Nice",
   subtitle: "Data Consultant",
   title: "Suphakorn Homnan",
 };
 
-export const infoList = [
+export const infoList: EducationInfo[] = [
   {
     logo: "/bath.jpeg",
     title: "University of Bath",
@@ -57,9 +67,9 @@ export const infoList = [
   },
 ];
 
-export const experiencesInfo = [
+export const experiencesInfo: ExperienceInfo[] = [
   {
-    img: '/rabbit.avif',
+    img: "/rabbit.avif",
     position: "Data Analyst",
     company: "Rabbit Care · Full-time",
     startDate: "2025-08",
@@ -67,7 +77,7 @@ export const experiencesInfo = [
     location: "Bangkok, Thailand · On-site",
     description: `
     • Solve daily ad-hoc requests from Business Development and Management teams by preparing and analyzing motor insurance data to support their requirements
-    • Calculated and validated monthly motor sales agent’s commissions, and negotiated results with sales supervisors and managers
+    • Calculated and validated monthly motor sales agent's commissions, and negotiated results with sales supervisors and managers
     • Designed and implemented robust data pipelines and semi-automated sheets reducing daily manual tasks by 50–60%
     • Restore dbt cloud pipeline to achieve a job success rate of 90–95%, and save cost 50% monthly
     • Built and maintained interactive dashboards for management teams across Sales, Marketing, and Business Intelligence departments
@@ -75,7 +85,7 @@ export const experiencesInfo = [
     link: "https://rabbitcare.com/",
     skills: `
     BigQuery, Google sheets, Looker Studio, dbt, python (Flask), Google Cloud Platform (GCP)
-    `
+    `,
   },
   {
     img: "/Larngear.png",
@@ -112,7 +122,7 @@ export const experiencesInfo = [
   },
 ];
 
-export const projectsInfo = [
+export const projectsInfo: ProjectInfo[] = [
   {
     title:
       "Clustering and Thematic Analysis of TikTok Content For Insights into Social Media Trends",
@@ -152,7 +162,7 @@ export const projectsInfo = [
   },
 ];
 
-export const certificateItemsOne = [
+export const certificateItemsOne: CertificateItem[] = [
   {
     title: "Supervised Machine Learning: Regression and Classification ",
     logo: "/deep_learning.png",

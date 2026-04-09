@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { FC } from "react";
+import { CertificateItem } from "../interfaces";
 import { certificateItemsOne } from "../util/constant/detail.constant";
 
-export const Certificates = () => (
+export const Certificates: FC = () => (
   <div className="mt-5 flex flex-col rounded-lg bg-zinc-700">
     <h3 className="m-4 text-lg font-semibold uppercase tracking-wide text-zinc-50 transition duration-300 hover:translate-x-3 hover:underline">
       Certifications
@@ -26,7 +28,7 @@ export const Certificates = () => (
   </div>
 );
 
-const CertificateSection = ({
+const CertificateSection: FC<CertificateItem> = ({
   title,
   logo,
   company,
