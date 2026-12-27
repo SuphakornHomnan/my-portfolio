@@ -80,7 +80,7 @@ export const experiencesInfo: ExperienceInfo[] = [
     position: "Data Analyst",
     company: "Rabbit Care · Full-time",
     startDate: "2025-08",
-    endDate: "2026-06",
+    endDate: "2026-05",
     location: "Bangkok, Thailand · On-site",
     description: `Rabbit Care is Thailand's leading online insurance (InsurTech) and financial product comparison platform (FinTech). Rabbit Care envisions becoming the foremost online insurance and financial product comparison platform in Southeast Asia, empowering customers in multiple Southeast Asian countries, including Vietnam, Malaysia, Singapore and the Philippines.
     • Audited monthly commissions for 400+ sales agents (100% accurate) and checked partner insurer fee campaigns (2.5%–7% share) to help grow sales.

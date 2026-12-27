@@ -32,7 +32,7 @@ const SOCIAL_ICONS: Record<string, ReactElement> = {
 const SKILL_TAGS: { category: string; items: string[] }[] = [
   {
     category: "Analytics Tools",
-    items: ["BigQuery", "PostgreSQL", "MongoDB", "dbt", "Looker Studio", "Tableau", "Supermetrics", "Windsor.ai"],
+    items: ["Microsoft Excel", "Microsoft Power BI", "BigQuery", "PostgreSQL", "MongoDB", "dbt", "Looker Studio", "Tableau", "Supermetrics", "Windsor.ai"],
   },
   {
     category: "Programming",
@@ -40,7 +40,7 @@ const SKILL_TAGS: { category: string; items: string[] }[] = [
   },
   {
     category: "Tools & Cloud",
-    items: ["GCP", "AWS", "DigitalOcean", "Docker", "Git", "Jira"],
+    items: ["GCP", "AWS", "DigitalOcean", "Docker", "Git", "Jira", "Microsoft Powerpoint"],
   },
 ];
 
