@@ -20,7 +20,7 @@ export const quickLinks: QuickLink[] = [
 ];
 
 export const description = `
-  Data Specialist and Software Engineer with 2+ years of experience in InsureTech and EdTech, delivering measurable business impact through data transformation and workflow automation. Partnered with cross-functional teams to reduce cloud overhead by 60% and improve operational efficiency by 50%. Skilled in BigQuery, dbt, and NestJS, with a Master’s in Business Analytics from the University of Bath and a strong focus on enabling data-driven executive decisions.
+Data Analyst at Artelia Thailand (Shell Mobility project), turning data into practical business results across Maintenance, InsurTech, and EdTech. Proven track record of saving ~$0.32M in OPEX budget through maintenance and contract optimization, cutting cloud costs by 60% (~$1,000/month) with 95%+ pipeline uptime, and delivering management KPI dashboards and 100%-accurate commission audits for 400+ sales agents.
 `;
 
 export const headerDetail: HeaderDetail = {
@@ -59,19 +59,33 @@ export const infoList: EducationInfo[] = [
 
 export const experiencesInfo: ExperienceInfo[] = [
   {
+    img: "/artelia.jpg",
+    position: "Asset Performance & Maintenance Data Analyst Engineer",
+    company: "Artelia Thailand - Engineering · Full-time",
+    startDate: "2026-06",
+    endDate: "",
+    location: "Bangkok, Thailand · On-site",
+    description: `Artelia Thailand (International Engineering Consultancy — Shell Mobility Project).
+    - Develop data-driven maintenance strategies, OPEX budgets, KPI/carbon reports, and work order performance tracking (SLA compliance, repeat tasks).
+    - Coordinate with engineering and procurement teams to deliver ~$320K in OPEX Savings via asset utilization analysis, contract optimization, contractor QA, and asset replacement.
+    - Support teams on CMMS and asset profile platforms, spoke at Artelia DigiWeek on digital asset performance, and handled ad-hoc reports and meeting minutes.
+    `,
+    link: "https://www.arteliagroup.com/artelia-thailand/",
+    skills: `
+    Microsoft Excel, Microsoft Powerpoint, Python, Microsoft Power BI
+    `,
+  },
+  {
     img: "/rabbit.avif",
     position: "Data Analyst",
     company: "Rabbit Care · Full-time",
     startDate: "2025-08",
-    endDate: "",
+    endDate: "2026-06",
     location: "Bangkok, Thailand · On-site",
     description: `Rabbit Care is Thailand's leading online insurance (InsurTech) and financial product comparison platform (FinTech). Rabbit Care envisions becoming the foremost online insurance and financial product comparison platform in Southeast Asia, empowering customers in multiple Southeast Asian countries, including Vietnam, Malaysia, Singapore and the Philippines.
-    • Spearheaded the end-to-end audit and negotiation process for 400+ motor telesales commissions, collaborating closely with HR and 20+ Sales Supervisors to guarantee 100% accuracy in monthly payroll.
-    • Presented cloud cost-optimization strategies to management, achieving a 65–80% reduction (approx. ฿13K/month) in BigQuery overhead through the implementation of refined data scanning.
-    • Ensured data quality by converting complex multi-source payment fee data into clear financial insights for leadership, resolving ad-hoc queries to secure the precise collection of support budgets.
-    • Orchestrated the restoration of dbt Cloud pipelines, increasing success rates from 0% to 95%, and advocated for 4+ ETL scripts on GCP Cloud Run to automate daily reporting.
-    • Designed and socialized 5+ interactive Looker Studio dashboards, providing Sales and Marketing teams with real-time KPI visibility and effectively explaining data trends to facilitate executive decision-making.
-    • Consulted with the Sales Management team to translate business requirements into optimal data solutions, querying BigQuery raw data to generate actionable strategic insights.
+    • Audited monthly commissions for 400+ sales agents (100% accurate) and checked partner insurer fee campaigns (2.5%–7% share) to help grow sales.
+    • Optimized the BigQuery scripts to cut costs by 60% (~1,000 USD/month) and fixed old data pipelines (dbt) to run reliably 95+% of the time.
+    • Built 5+ Looker Studio dashboards so Sales, Marketing, and Management could track KPIs easily, and combined data from different sources for management reports.
     `,
     link: "https://rabbitcare.com/",
     skills: `
